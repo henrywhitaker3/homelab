@@ -37,8 +37,9 @@ oidc_clients = {
     callback_urls = ["https://proxmox.plexmox.com"]
   }
   "tinyauth" = {
-    name = "TinyAuth"
-    url  = "https://tiny.plexmox.com"
+    name           = "TinyAuth"
+    url            = "https://tiny.plexmox.com"
+    allowed_groups = ["bookorbit", "admin"]
     callback_urls = [
       "https://tiny.plexmox.com/api/oauth/callback/pocketid"
     ]
