@@ -6,7 +6,7 @@ generic:
   image:
     repository: ghcr.io/calibrain/shelfmark
     pullPolicy: IfNotPresent
-    tag: v1.7.2
+    tag: v1.8.0
 
   service:
     port: 8084
