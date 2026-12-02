@@ -1,6 +1,6 @@
 services:
   adguard:
-    image: adguard/adguardhome:v1.0.0
+    image: adguard/adguardhome:v1.0.1
     restart: unless-stopped
     ports:
       - 53:53/tcp
