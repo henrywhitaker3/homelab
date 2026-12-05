@@ -5,6 +5,7 @@ oidc_clients = {
     callback_urls = [
       "https://docs.plexmox.com/auth/oidc.callback"
     ]
+    logo = "https://cdn.jsdelivr.net/gh/selfhst/icons/png/outline.png"
   }
   "grafana" = {
     name = "Grafana"
@@ -13,6 +14,7 @@ oidc_clients = {
       "https://grafana.plexmox.com/login/generic_oauth"
     ]
     pkce_enabled = true
+    logo         = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Grafana_icon.svg/250px-Grafana_icon.svg.png"
   }
   "immich" = {
     name = "Immich"
@@ -23,6 +25,7 @@ oidc_clients = {
       "https://immich.plexmox.com/user-settings",
       # "app.immich:///oauth-callback",
     ]
+    logo = "https://cdn.jsdelivr.net/gh/selfhst/icons/webp/immich.webp"
   }
   "harbor" = {
     name = "Harbor"
@@ -30,6 +33,7 @@ oidc_clients = {
     callback_urls = [
       "https://harbor.plexmox.com/c/oidc/callback"
     ]
+    logo = "https://goharbor.io/img/logos/harbor-icon-color.png"
   }
   "proxmox" = {
     name          = "Proxmox"
@@ -43,6 +47,7 @@ oidc_clients = {
     callback_urls = [
       "https://tiny.plexmox.com/api/oauth/callback/pocketid"
     ]
+    logo = "https://tinyauth.app/_astro/tinyauth.DbZwyj1p.png"
   }
   "argocd" = {
     name         = "ArgoCD"
@@ -51,6 +56,7 @@ oidc_clients = {
     callback_urls = [
       "https://argocd.plexmox.com/auth/callback"
     ]
+    logo = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/argo-cd.png"
   }
   "forgejo" = {
     name = "Forgejo"
@@ -58,6 +64,7 @@ oidc_clients = {
     callback_urls = [
       "https://git.plexmox.com/user/oauth2/Pocket/callback"
     ]
+    logo = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Forgejo_logo.svg/3840px-Forgejo_logo.svg.png"
   }
   "renovate-operator" = {
     name = "Renovate Operator"
@@ -65,6 +72,7 @@ oidc_clients = {
     callback_urls = [
       "http://renovate.plexmox.com/auth/callback"
     ]
+    logo = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/renovate.webp"
   }
   "bookorbit" = {
     name           = "Bookorbit"
@@ -73,13 +81,16 @@ oidc_clients = {
     callback_urls = [
       "https://books.plexmox.com/oauth2-callback"
     ]
+    logo = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bookorbit.png"
   }
   "shelfmark" = {
-    name = "Shelfmark"
-    url  = "https://shelf.plexmox.com"
+    name           = "Shelfmark"
+    url            = "https://shelf.plexmox.com"
+    allowed_groups = ["bookorbit", "admin"]
     callback_urls = [
       "https://shelf.plexmox.com/api/auth/oidc/callback",
     ]
+    logo = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/shelfmark.png"
   }
   "speedtest" = {
     name = "Speedtest Tracker"
@@ -88,13 +99,6 @@ oidc_clients = {
       "http://localhost:8080/v1/auth/callback",
       "https://speedtest.henrywhitaker.com/v1/auth/callback",
     ]
-  }
-  "gotify" = {
-    name = "Gotify"
-    url  = "https://gotify.plexmox.com"
-    callback_urls = [
-      "https://gotify.plexmox.com/auth/oidc/callback",
-      "gotify://oidc/callback"
-    ]
+    logo = "https://raw.githubusercontent.com/henrywhitaker3/Speedtest-Tracker/refs/heads/v2/frontend/app/assets/icons/apple-icon.png"
   }
 }

@@ -7,6 +7,7 @@ variable "oidc_clients" {
     requires_reauthentication = optional(bool, false)
     url                       = optional(string, null)
     allowed_groups            = optional(list(string), ["admin"])
+    logo                      = optional(string, null)
   }))
   default = {}
 }
@@ -32,6 +33,7 @@ resource "pocketid_client" "this" {
   pkce_enabled              = each.value.pkce_enabled
   requires_reauthentication = each.value.requires_reauthentication
   launch_url                = each.value.url
+  logo_url                  = each.value.logo
   allowed_user_groups = [
     for val in each.value.allowed_groups : data.pocketid_group.this[val].id
   ]
