@@ -92,7 +92,7 @@ generic:
       valueFrom:
         secretKeyRef:
           name: speedtest-secrets
-          key: apifreaks-tokenweather-latitude
+          key: apifreaks-token
 
   additionalPorts:
     - name: metrics
