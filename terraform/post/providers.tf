@@ -3,7 +3,7 @@ terraform {
   required_providers {
     adguard = {
       source  = "gmichels/adguard"
-      version = "1.7.1"
+      version = "1.8.0"
     }
     cloudflare = {
       source  = "cloudflare/cloudflare"
