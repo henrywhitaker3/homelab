@@ -9,6 +9,6 @@ helmCharts:
   - name: harbor
     releaseName: harbor
     namespace: harbor
-    version: "1.19.4"
+    version: "1.19.5"
     repo: https://helm.goharbor.io
     valuesFile: values.yaml
