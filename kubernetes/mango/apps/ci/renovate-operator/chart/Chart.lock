@@ -1,6 +1,6 @@
 dependencies:
 - name: renovate-operator
   repository: oci://ghcr.io/mogenius/helm-charts
-  version: 7.0.0
-digest: sha256:51794e6d4c7caf14c43e274c95478c85d52e69188fe3d2978f3d4f32cad44b66
-generated: "2026-11-25T15:06:19.992448896Z"
+  version: 7.1.0
+digest: sha256:d9fd5c9b22a7f0b0ee43b2b6a356ac8a4587e2f9786f4b3b002d1c68a7999a9d
+generated: "2026-12-07T16:02:25.021705121Z"
