@@ -6,7 +6,7 @@ generic:
   image:
     repository: ghcr.io/home-operations/prowlarr
     pullPolicy: IfNotPresent
-    tag: "3.1.0.5799"
+    tag: "3.2.0.5840"
 
   service:
     port: 9696
