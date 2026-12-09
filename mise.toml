@@ -6,5 +6,5 @@ helmfile = { version = "1.8.7", workflow = "releaser.yaml" }
 kubectl = "1.37.4"
 opentofu = "1.13.11"
 sops = "3.13.3"
-talosctl = "1.14.7"
+talosctl = "1.14.8"
 terramate = "0.17.4"
