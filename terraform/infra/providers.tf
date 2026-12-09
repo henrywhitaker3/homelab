@@ -7,7 +7,7 @@ terraform {
     }
     digitalocean = {
       source  = "digitalocean/digitalocean"
-      version = "2.109.0"
+      version = "2.111.0"
     }
     healthchecksio = {
       source  = "kristofferahl/healthchecksio"
