@@ -1,22 +1,29 @@
 ---
 # yaml-language-server: $schema=https://henrywhitaker3.github.io/generic-helm-chart/subchart.schema.json
 generic:
-  replicaCount: 1
-
-  deploymentStrategy:
-    type: Recreate
+  replicaCount: 2
 
   image:
     repository: ghcr.io/pocket-id/pocket-id
     pullPolicy: IfNotPresent
-    tag: "v2.19.3"
+    tag: "v3.0.0"
 
   service:
     port: 1411
 
+  additionalPorts:
+    - name: cluster
+      containerPort: 1414
+
   env:
     - name: APP_URL
       value: https://pocket.plexmox.com
+    - name: HA_ENABLED
+      value: "true"
+    - name: CLUSTER_ADDRESS
+      valueFrom:
+        fieldRef:
+          fieldPath: status.podIP
     - name: LOG_JSON
       value: "true"
     - name: VERSION_CHECK_DISABLED
@@ -93,6 +100,37 @@ generic:
     # - name: OTEL_TRACES_EXPORTER
     #   value: otlp
 
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    fsGroup: 65532
+    seccompProfile:
+      type: RuntimeDefault
+
+  securityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop:
+        - ALL
+
+  volumes:
+    - name: data
+      emptyDir: {}
+    - name: cache
+      emptyDir: {}
+    - name: tmp
+      emptyDir: {}
+
+  volumeMounts:
+    - mountPath: /app/data
+      name: data
+    - mountPath: /app/cache
+      name: cache
+    - mountPath: /tmp
+      name: tmp
+
   httpRoute:
     enabled: true
     hostnames: ["pocket.plexmox.com"]
@@ -109,4 +147,4 @@ generic:
   probes:
     enabled: true
     options:
-      path: /health
+      path: /healthz
