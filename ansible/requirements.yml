@@ -1,5 +1,5 @@
 collections:
   - name: community.sops
-    version: 2.5.1
+    version: 2.5.2
   - name: ansible.posix
     version: 2.2.2
