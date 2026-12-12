@@ -42,10 +42,18 @@ crowdsec:
         appsec_configs:
           - crowdsecurity/appsec-default
           - crowdsecurity/crs-4.31
+          - custom/plex-crs-exemption
           - custom/seaweed-exemption
         labels:
           type: appsec
     configs:
+      plex-crs-exemption.yaml: |
+        name: custom/plex-crs-exemption
+        outofband:
+          pre_eval:
+            - filter: req.Host in ["plex.plexmox.com", "plex.plexmox.com:443"] && req.URL.Path == "/video/:/transcode/universal/start.mpd" && req.URL.RawQuery contains "X-Plex-Client-Profile-Extra="
+              apply:
+                - RemoveOutBandRuleByID(932235)
       seaweed-exemption.yaml: |
         name: custom/seaweed-exemption
         on_match:
