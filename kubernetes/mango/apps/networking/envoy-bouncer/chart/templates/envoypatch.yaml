@@ -58,5 +58,22 @@ spec:
               max_request_bytes: 65536
               allow_partial_message: true
             {{- end }}
+    - type: type.googleapis.com/envoy.config.listener.v3.Listener
+      name: gateways/{{ $gateway }}/{{ $listener }}
+      operation:
+        op: add
+        jsonPath: "$..filters[?(@.name == 'envoy.filters.network.http_connection_manager')].typed_config"
+        path: /http_filters/0
+        value:
+          name: crowdsec.client_ip
+          typed_config:
+            "@type": type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation
+            mutations:
+              request_mutations:
+                - append:
+                    header:
+                      key: x-crowdsec-client-ip
+                      value: "%DOWNSTREAM_REMOTE_ADDRESS_WITHOUT_PORT%"
+                    append_action: OVERWRITE_IF_EXISTS_OR_ADD
     {{- end }}
 {{- end }}
