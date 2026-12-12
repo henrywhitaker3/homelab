@@ -55,6 +55,8 @@ crowdsec:
       serviceMonitor:
         enabled: true
     env:
+      - name: AGENTS_ALLOWED_OU
+        value: "agent-ou,appsec-ou"
       - name: ENROLL_KEY
         valueFrom:
           secretKeyRef:
