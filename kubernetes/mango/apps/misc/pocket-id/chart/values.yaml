@@ -95,6 +95,12 @@ generic:
         secretKeyRef:
           name: pocket-id-config
           key: encryption-key
+    - name: APPEARANCE
+      value: |
+        {
+          "layout":"sidebar",
+          "signInLayout":"card"
+        }
     # - name: OTEL_EXPORTER_OTLP_ENDPOINT
     #   value: http://alloy.monitoring.svc:4318
     # - name: OTEL_TRACES_EXPORTER
