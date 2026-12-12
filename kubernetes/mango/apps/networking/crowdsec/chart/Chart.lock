@@ -1,0 +1,6 @@
+dependencies:
+- name: crowdsec
+  repository: https://crowdsecurity.github.io/helm-charts
+  version: 0.24.3
+digest: sha256:b379d118dfc1f2be94dd7feb113b5cbbaecf274856506e46efcc2014d7441403
+generated: "2026-12-12T01:21:13.669893Z"

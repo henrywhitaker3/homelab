@@ -1,0 +1,95 @@
+---
+crowdsec:
+  container_runtime: containerd
+  tls:
+    enabled: true
+  agent:
+    resources:
+      requests:
+        cpu: 150m
+        memory: 250Mi
+      limits: null
+    metrics:
+      serviceMonitor:
+        enabled: true
+    acquisition:
+      - namespace: gateways
+        podName: envoy-gateways-public-*
+        program: envoy
+    env:
+      - name: PARSERS
+        value: "crowdsecurity/cri-logs"
+      - name: COLLECTIONS
+        value: "yanis-kouidri/envoy"
+      - name: DISABLE_PARSERS
+        value: "crowdsecurity/whitelists"
+    persistentVolume:
+      config:
+        enabled: false
+  appsec:
+    enabled: true
+    replicas: 2
+    resources:
+      requests:
+        cpu: 250m
+        memory: 250Mi
+      limits: null
+    strategy:
+      type: RollingUpdate
+  lapi:
+    replicas: 2
+    strategy:
+      type: RollingUpdate
+    resources:
+      requests:
+        cpu: 150m
+        memory: 250Mi
+      limits: null
+    storeCAPICredentialsInSecret: true
+    persistentVolume:
+      config:
+        enabled: false
+      data:
+        enabled: false
+    metrics:
+      serviceMonitor:
+        enabled: true
+    env:
+      - name: ENROLL_KEY
+        valueFrom:
+          secretKeyRef:
+            name: crowdsec-secrets
+            key: enroll-key
+      - name: ENROLL_INSTANCE_NAME
+        value: "mango"
+      - name: DB_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: crowdsec-db-secrets
+            key: password
+
+  secrets:
+    externalSecret:
+      name: crowdsec-secrets
+      csLapiSecretKey: cs-lapi-secret
+      registrationTokenKey: registration-token
+
+  config:
+    config.yaml.local: |
+      db_config:
+        type: postgresql
+        user: crowdsec
+        password: ${DB_PASSWORD}
+        db_name: crowdsec
+        host: "crunchy-pgbouncer.crunchy.svc"
+        port: 5432
+      api:
+        server:
+          auto_registration:
+            enabled: true
+            token: "${REGISTRATION_TOKEN}"
+            allowed_ranges:
+              - "127.0.0.1/32"
+              - "192.168.0.0/16"
+              - "10.0.0.0/8"
+              - "172.16.0.0/12"
