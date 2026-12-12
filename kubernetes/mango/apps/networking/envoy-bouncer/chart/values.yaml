@@ -3,9 +3,10 @@
 
 envoy-proxy-bouncer:
   fullnameOverride: envoy-bouncer
+  replicaCount: 3
   config:
     bouncer:
-      lapiURL: https://crowdsec-service.gateways:8080
+      lapiURL: https://crowdsec-service:8080
       metrics: true
       tlsSecretRef:
         name: crowdsec-bouncer-tls
