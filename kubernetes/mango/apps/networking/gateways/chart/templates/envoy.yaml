@@ -123,6 +123,7 @@ spec:
   clientIPDetection:
     xForwardedFor:
       trustedCIDRs:
+        - 10.69.0.0/16
         - 10.96.0.0/16
         - 10.42.0.0/16
         - 10.43.0.0/16

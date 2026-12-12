@@ -16,9 +16,11 @@ crowdsec:
       - namespace: gateways
         podName: public-*
         program: envoy
+        poll_without_inotify: true
       - namespace: gateways
         podName: internal-*
         program: envoy
+        poll_without_inotify: true
     env:
       - name: PARSERS
         value: "crowdsecurity/cri-logs"
