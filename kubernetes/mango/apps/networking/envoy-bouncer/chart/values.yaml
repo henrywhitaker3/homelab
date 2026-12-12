@@ -26,3 +26,22 @@ envoy-proxy-bouncer:
     dashboard:
       enabled: true
       folder: "Custom"
+
+internal-bouncer:
+  fullnameOverride: envoy-bouncer-internal
+  replicaCount: 3
+  config:
+    bouncer:
+      name: envoy-bouncer-internal
+      lapiURL: https://crowdsec-service.crowdsec.svc.cluster.local:8080
+      metrics: true
+      tlsSecretRef:
+        name: crowdsec-bouncer-tls
+      tls:
+        enabled: true
+    waf:
+      enabled: false
+    prometheus:
+      enabled: true
+      serviceMonitor:
+        enabled: true

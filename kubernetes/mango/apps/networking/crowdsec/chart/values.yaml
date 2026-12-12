@@ -40,8 +40,18 @@ crowdsec:
         path: /
         appsec_configs:
           - crowdsecurity/appsec-default
+          - custom/seaweed-exemption
         labels:
           type: appsec
+    configs:
+      seaweed-exemption.yaml: |
+        name: custom/seaweed-exemption
+        on_match:
+          - filter: req.Host in ["seaweed.plexmox.com", "seaweed.plexmox.com:443"]
+            apply:
+              - CancelEvent()
+              - CancelAlert()
+              - SetRemediation("allow")
     env:
       - name: COLLECTIONS
         value: "crowdsecurity/appsec-virtual-patching crowdsecurity/appsec-generic-rules"

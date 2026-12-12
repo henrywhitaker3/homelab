@@ -34,7 +34,7 @@ spec:
                   - endpoint:
                       address:
                         socket_address:
-                          address: envoy-bouncer.crowdsec.svc.cluster.local
+                          address: {{ if eq $gateway "internal" }}envoy-bouncer-internal{{ else }}envoy-bouncer{{ end }}.crowdsec.svc.cluster.local
                           port_value: 8080
     {{- range $listener := list "http" "henrywhitaker" }}
     - type: type.googleapis.com/envoy.config.listener.v3.Listener
@@ -53,8 +53,10 @@ spec:
               timeout: 5s
             transport_api_version: V3
             failure_mode_allow: true
+            {{- if eq $gateway "public" }}
             with_request_body:
               max_request_bytes: 65536
               allow_partial_message: true
+            {{- end }}
     {{- end }}
 {{- end }}
