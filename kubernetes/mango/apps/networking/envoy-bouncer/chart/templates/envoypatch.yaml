@@ -1,0 +1,60 @@
+{{- range $gateway := list "public" "internal" }}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyPatchPolicy
+metadata:
+  name: crowdsec-{{ $gateway }}
+  namespace: gateways
+spec:
+  targetRef:
+    group: gateway.networking.k8s.io
+    kind: Gateway
+    name: {{ $gateway }}
+  type: JSONPatch
+  jsonPatches:
+    - type: type.googleapis.com/envoy.config.cluster.v3.Cluster
+      name: crowdsec-envoy-bouncer
+      operation:
+        op: add
+        path: ""
+        value:
+          name: crowdsec-envoy-bouncer
+          type: STRICT_DNS
+          connect_timeout: 2s
+          lb_policy: ROUND_ROBIN
+          typed_extension_protocol_options:
+            envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+              "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+              explicit_http_config:
+                http2_protocol_options: {}
+          load_assignment:
+            cluster_name: crowdsec-envoy-bouncer
+            endpoints:
+              - lb_endpoints:
+                  - endpoint:
+                      address:
+                        socket_address:
+                          address: envoy-bouncer.crowdsec.svc.cluster.local
+                          port_value: 8080
+    {{- range $port := list "80" "443" }}
+    - type: type.googleapis.com/envoy.config.listener.v3.Listener
+      name: tcp-{{ $port }}
+      operation:
+        op: add
+        jsonPath: "$..filters[?(@.name == 'envoy.filters.network.http_connection_manager')].typed_config"
+        path: /http_filters/0
+        value:
+          name: crowdsec.ext_authz
+          typed_config:
+            "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthz
+            grpc_service:
+              envoy_grpc:
+                cluster_name: crowdsec-envoy-bouncer
+              timeout: 5s
+            transport_api_version: V3
+            failure_mode_allow: true
+            with_request_body:
+              max_request_bytes: 65536
+              allow_partial_message: true
+    {{- end }}
+{{- end }}

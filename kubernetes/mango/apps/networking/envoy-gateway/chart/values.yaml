@@ -11,4 +11,5 @@ gateway-helm:
             type: GatewayNamespace
       extensionApis:
         enableBackend: true
+        enableEnvoyPatchPolicy: true
         enableLua: true
