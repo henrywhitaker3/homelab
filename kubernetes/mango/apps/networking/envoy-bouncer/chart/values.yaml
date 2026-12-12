@@ -5,6 +5,7 @@ envoy-proxy-bouncer:
   fullnameOverride: envoy-bouncer
   replicaCount: 3
   config:
+    trustedIPHeader: X-Envoy-External-Address
     bouncer:
       lapiURL: https://crowdsec-service.crowdsec.svc.cluster.local:8080
       metrics: true
@@ -31,6 +32,7 @@ internal-bouncer:
   fullnameOverride: envoy-bouncer-internal
   replicaCount: 3
   config:
+    trustedIPHeader: X-Envoy-External-Address
     bouncer:
       name: envoy-bouncer-internal
       lapiURL: https://crowdsec-service.crowdsec.svc.cluster.local:8080
