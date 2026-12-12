@@ -70,7 +70,7 @@ oidc_clients = {
     name = "Renovate Operator"
     url  = "https://renovate.plexmox.com"
     callback_urls = [
-      "http://renovate.plexmox.com/auth/callback"
+      "https://renovate.plexmox.com/auth/callback"
     ]
     logo = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/renovate.webp"
   }

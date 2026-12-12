@@ -25,6 +25,7 @@ renovate-operator:
     oidc:
       enabled: true
       issuerUrl: https://pocket.plexmox.com
+      redirectUrl: https://renovate.plexmox.com/auth/callback
       clientId: 420b110f-0f85-4e3d-ab77-7fd8ce61db71
       existingSecret: renovate-operator-secrets
       secretKey: client-secret
