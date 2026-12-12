@@ -36,9 +36,9 @@ spec:
                         socket_address:
                           address: envoy-bouncer.crowdsec.svc.cluster.local
                           port_value: 8080
-    {{- range $port := list "80" "443" }}
+    {{- range $listener := list "http" "henrywhitaker" }}
     - type: type.googleapis.com/envoy.config.listener.v3.Listener
-      name: tcp-{{ $port }}
+      name: gateways/{{ $gateway }}/{{ $listener }}
       operation:
         op: add
         jsonPath: "$..filters[?(@.name == 'envoy.filters.network.http_connection_manager')].typed_config"
