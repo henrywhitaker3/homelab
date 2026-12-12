@@ -1,6 +1,6 @@
 dependencies:
 - name: envoy-proxy-bouncer
   repository: oci://ghcr.io/kdwils/charts
-  version: 0.8.4
-digest: sha256:d36bf4a345645e645ba183accc6a2ee9936e78ca29759c637ea9f557036cc84e
-generated: "2026-12-12T01:50:38.849588Z"
+  version: 0.8.5
+digest: sha256:7c0575926b639b56c94539b679a443886e617a7cfb7355b3507f70c46790689f
+generated: "2026-12-12T02:04:14.776457512Z"
