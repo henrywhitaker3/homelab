@@ -26,8 +26,6 @@ crowdsec:
         value: "crowdsecurity/cri-logs"
       - name: COLLECTIONS
         value: "yanis-kouidri/envoy"
-      - name: DISABLE_PARSERS
-        value: "crowdsecurity/whitelists"
     persistentVolume:
       config:
         enabled: false
@@ -43,6 +41,7 @@ crowdsec:
         path: /
         appsec_configs:
           - crowdsecurity/appsec-default
+          - crowdsecurity/crs-4.31
           - custom/seaweed-exemption
         labels:
           type: appsec
@@ -57,7 +56,7 @@ crowdsec:
               - SetRemediation("allow")
     env:
       - name: COLLECTIONS
-        value: "crowdsecurity/appsec-virtual-patching crowdsecurity/appsec-generic-rules"
+        value: "crowdsecurity/appsec-virtual-patching crowdsecurity/appsec-generic-rules crowdsecurity/crs-4.31"
     resources:
       requests:
         cpu: 250m
