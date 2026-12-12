@@ -14,7 +14,10 @@ crowdsec:
         enabled: true
     acquisition:
       - namespace: gateways
-        podName: envoy-gateways-public-*
+        podName: public-*
+        program: envoy
+      - namespace: gateways
+        podName: internal-*
         program: envoy
     env:
       - name: PARSERS
@@ -29,6 +32,17 @@ crowdsec:
   appsec:
     enabled: true
     replicas: 2
+    acquisitions:
+      - source: appsec
+        listen_addr: "0.0.0.0:7422"
+        path: /
+        appsec_configs:
+          - crowdsecurity/appsec-default
+        labels:
+          type: appsec
+    env:
+      - name: COLLECTIONS
+        value: "crowdsecurity/appsec-virtual-patching crowdsecurity/appsec-generic-rules"
     resources:
       requests:
         cpu: 250m
