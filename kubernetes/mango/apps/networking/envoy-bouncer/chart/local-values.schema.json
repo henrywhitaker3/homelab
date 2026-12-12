@@ -1,0 +1,9 @@
+{
+    "type": "object",
+    "properties": {
+        "envoy-proxy-bouncer": {
+            "$ref": "https://raw.githubusercontent.com/kdwils/envoy-proxy-crowdsec-bouncer/refs/heads/main/charts/envoy-proxy-bouncer/values.schema.json"
+        }
+    },
+    "additionalProperties": false
+}

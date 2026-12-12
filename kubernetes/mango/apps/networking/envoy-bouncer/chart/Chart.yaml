@@ -1,0 +1,7 @@
+apiVersion: v2
+name: envoy-bouncer
+version: 0.1.0
+dependencies:
+  - name: envoy-proxy-bouncer
+    repository: oci://ghcr.io/kdwils/charts
+    version: 0.8.4

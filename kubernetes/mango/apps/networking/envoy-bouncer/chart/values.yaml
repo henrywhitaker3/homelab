@@ -1,0 +1,23 @@
+---
+# yaml-language-server: $schema=local-values.schema.json
+
+envoy-proxy-bouncer:
+  fullnameOverride: envoy-bouncer
+  config:
+    bouncer:
+      lapiURL: https://crowdsec-service.gateways:8080
+      metrics: true
+      tlsSecretRef:
+        name: crowdsec-bouncer-tls
+      tls:
+        enabled: true
+    waf:
+      enabled: true
+    prometheus:
+      enabled: true
+      serviceMonitor:
+        enabled: true
+  grafana:
+    dashboard:
+      enabled: true
+      folder: "Custom"
