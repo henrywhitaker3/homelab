@@ -34,6 +34,9 @@ crowdsec:
   appsec:
     enabled: true
     replicas: 2
+    metrics:
+      serviceMonitor:
+        enabled: true
     acquisitions:
       - source: appsec
         listen_addr: "0.0.0.0:7422"
