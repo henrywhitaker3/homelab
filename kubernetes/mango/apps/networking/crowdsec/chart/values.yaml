@@ -73,6 +73,11 @@ crowdsec:
     env:
       - name: AGENTS_ALLOWED_OU
         value: "agent-ou,appsec-ou"
+      - name: BOUNCER_KEY_envoy_appsec
+        valueFrom:
+          secretKeyRef:
+            name: crowdsec-envoy-appsec-key
+            key: password
       - name: ENROLL_KEY
         valueFrom:
           secretKeyRef:

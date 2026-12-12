@@ -15,6 +15,9 @@ envoy-proxy-bouncer:
     waf:
       enabled: true
       appSecURL: http://crowdsec-appsec-service.crowdsec.svc.cluster.local:7422
+      apiKeySecretRef:
+        name: crowdsec-envoy-appsec-key
+        key: password
     prometheus:
       enabled: true
       serviceMonitor:

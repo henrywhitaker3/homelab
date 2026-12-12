@@ -1,0 +1,27 @@
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: Password
+metadata:
+  name: crowdsec-envoy-appsec-key
+spec:
+  length: 64
+  digits: 10
+  symbols: 0
+  noUpper: false
+  allowRepeat: true
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: crowdsec-envoy-appsec-key
+spec:
+  refreshPolicy: CreatedOnce
+  target:
+    name: crowdsec-envoy-appsec-key
+    creationPolicy: Orphan
+    immutable: true
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: Password
+          name: crowdsec-envoy-appsec-key
