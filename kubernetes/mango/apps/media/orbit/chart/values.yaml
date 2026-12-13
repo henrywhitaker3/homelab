@@ -184,3 +184,8 @@ generic:
         toPorts:
           - ports:
               - port: "443"
+      - toFQDNs:
+          - matchName: mac-mini.lab
+        toPorts:
+          - ports:
+              - port: "11434"
