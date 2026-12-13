@@ -1,13 +1,13 @@
 ---
 # yaml-language-server: $schema=https://henrywhitaker3.github.io/generic-helm-chart/subchart.schema.json
 generic:
-  replicaCount: 3
+  replicaCount: 2
   kind: statefulset
 
   image:
     repository: ghcr.io/henrywhitaker3/ticktick-events
     pullPolicy: IfNotPresent
-    tag: v2.1.5
+    tag: v2.1.6
 
   resources:
     requests:
