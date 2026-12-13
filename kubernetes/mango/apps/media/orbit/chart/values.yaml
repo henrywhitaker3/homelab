@@ -162,6 +162,13 @@ generic:
         toPorts:
           - ports:
               - port: "5432"
+      - toEndpoints:
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: misc
+              k8s:app.kubernetes.io/name: open-webui
+        toPorts:
+          - ports:
+              - port: "8080"
       - toFQDNs:
           - matchName: api.github.com
           - matchName: github.com
@@ -184,8 +191,3 @@ generic:
         toPorts:
           - ports:
               - port: "443"
-      - toFQDNs:
-          - matchName: mac-mini.lab
-        toPorts:
-          - ports:
-              - port: "11434"
