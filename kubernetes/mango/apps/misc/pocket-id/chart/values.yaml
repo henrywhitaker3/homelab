@@ -6,7 +6,7 @@ generic:
   image:
     repository: ghcr.io/pocket-id/pocket-id
     pullPolicy: IfNotPresent
-    tag: "v3.0.0"
+    tag: "v3.1.0"
 
   service:
     port: 1411
