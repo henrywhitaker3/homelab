@@ -50,6 +50,11 @@ generic:
         secretKeyRef:
           name: speedtest-secrets
           key: psk
+    - name: RUNTIME_MANAGEMENT_TOKENS
+      valueFrom:
+        secretKeyRef:
+          name: speedtest-secrets
+          key: management-token
     - name: DB_URL
       valueFrom:
         secretKeyRef:
