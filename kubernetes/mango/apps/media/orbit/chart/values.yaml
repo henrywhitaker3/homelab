@@ -83,6 +83,11 @@ generic:
         secretKeyRef:
           name: bookorbit-secrets
           key: requests-encryption-key
+    - name: AI_ENCRYPTION_KEY
+      valueFrom:
+        secretKeyRef:
+          name: bookorbit-secrets
+          key: ai-encryption-key
 
   pvc:
     enabled: true
