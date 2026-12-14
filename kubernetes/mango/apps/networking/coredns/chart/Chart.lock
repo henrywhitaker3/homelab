@@ -1,6 +1,6 @@
 dependencies:
 - name: coredns
   repository: https://coredns.github.io/helm
-  version: 1.50.8
-digest: sha256:11237ff42362e412c50728107e3a9912cdcc4dee9639a6ac89c2ac625d220ed8
-generated: "2026-11-16T09:02:38.952602262Z"
+  version: 1.50.9
+digest: sha256:d34f5e44b9e3571e9998b0344708288d2c0a3b344d661e5b4cf10fbea62c2fb3
+generated: "2026-12-14T10:05:33.532280863Z"
