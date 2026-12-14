@@ -50,4 +50,12 @@ spec:
       matches:
         - path:
             type: PathPrefix
+            value: /video/:/transcode
+    - backendRefs:
+        - group: gateway.envoyproxy.io
+          kind: Backend
+          name: plex
+      matches:
+        - path:
+            type: PathPrefix
             value: /

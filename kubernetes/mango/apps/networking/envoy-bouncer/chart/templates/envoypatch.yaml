@@ -37,6 +37,16 @@ spec:
                           address: {{ if eq $gateway "internal" }}envoy-bouncer-internal{{ else }}envoy-bouncer{{ end }}.crowdsec.svc.cluster.local
                           port_value: 8080
     {{- range $listener := list "http" "henrywhitaker" }}
+    - type: type.googleapis.com/envoy.config.route.v3.RouteConfiguration
+      name: gateways/{{ $gateway }}/{{ $listener }}
+      operation:
+        op: add
+        jsonPath: "$..routes[?match(@.name, '^httproute/media/plex/rule/1/')]"
+        path: /typed_per_filter_config
+        value:
+          crowdsec.ext_authz:
+            "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthzPerRoute
+            disabled: true
     - type: type.googleapis.com/envoy.config.listener.v3.Listener
       name: gateways/{{ $gateway }}/{{ $listener }}
       operation:
