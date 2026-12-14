@@ -188,6 +188,7 @@ generic:
           - matchName: duckduckgo.com
           - matchName: tse1.mm.bing.net
           - matchName: images-na.ssl-images-amazon.com
+          - matchName: api.deepseek.com
         toPorts:
           - ports:
               - port: "443"
