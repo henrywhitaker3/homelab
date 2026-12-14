@@ -7,7 +7,7 @@ generic:
   image:
     repository: ghcr.io/henrywhitaker3/speedtest-tracker
     pullPolicy: IfNotPresent
-    tag: v2.10.3
+    tag: v2.11.0
 
   service:
     port: 8080
@@ -25,6 +25,8 @@ generic:
       value: "$(POD_NAME).speedtest-peers"
     - name: ACCEPT_EULA
       value: "true"
+    - name: PROVIDER
+      value: ookla-native
     - name: APP_URL
       value: "https://speedtest.henrywhitaker.com"
     - name: AUTH_ENABLED
