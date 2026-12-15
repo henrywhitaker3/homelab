@@ -1,6 +1,6 @@
 dependencies:
 - name: longhorn
   repository: https://charts.longhorn.io
-  version: 1.12.2
-digest: sha256:1ab008f0e28542ed011549e092e5ddb6c4bb15b448c419e2d791385be1029785
-generated: "2026-11-21T17:32:46.778316Z"
+  version: 1.13.1
+digest: sha256:a96e7017d9e33c5af34fd156c02e172258415af4561ba61e0dd4a8395eb2efd5
+generated: "2026-12-15T01:03:56.262348946Z"
