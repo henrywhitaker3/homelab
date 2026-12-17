@@ -27,8 +27,8 @@ generic:
       value: "true"
     - name: PROVIDER
       value: ookla-native
-    - name: NATIVE_TEST_MODE
-      value: tcp
+    # - name: NATIVE_TEST_MODE
+    #   value: tcp
     - name: APP_URL
       value: "https://speedtest.henrywhitaker.com"
     - name: AUTH_ENABLED
