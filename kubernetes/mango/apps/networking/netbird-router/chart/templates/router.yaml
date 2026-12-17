@@ -8,3 +8,20 @@ spec:
   dnsZoneRef:
     name: k8s.talos.internal
   image: ghcr.io/netbirdio/netbird:0.85.1
+  workloadOverride:
+    podTemplate:
+      spec:
+        containers:
+          - name: netbird
+            env:
+              - name: NB_SETUP_KEY
+              - name: NB_MANAGEMENT_URL
+              - name: NB_LOG_LEVEL
+              - name: NB_LOG_FILE
+              - name: NB_DISABLE_PROFILES
+              - name: NB_DAEMON_ADDR
+              - name: NB_ENTRYPOINT_SERVICE_TIMEOUT
+              - name: NB_ENABLE_PQ_MLKEM
+                value: "true"
+              - name: NB_PQ_MLKEM_STRICT
+                value: "false"
