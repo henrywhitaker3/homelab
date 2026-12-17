@@ -7,3 +7,13 @@ metadata:
 spec:
   dnsZoneRef:
     name: k8s.talos.internal
+  workloadOverride:
+    podTemplate:
+      spec:
+        containers:
+          - name: netbird
+            env:
+              - name: NB_ENABLE_PQ_MLKEM
+                value: "true"
+              - name: NB_PQ_MLKEM_STRICT
+                value: "false"

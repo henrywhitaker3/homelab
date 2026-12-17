@@ -53,6 +53,7 @@
     cmd: >-
       netbird up --management-url {{ netbird_url }} --setup-key {{ netbird_setup_key }}
       {% if netbird_routing_peer %}--disable-server-routes=false{% endif %}
+      --enable-pq-mlkem --pq-mlkem-strict=false
   register: up
   until: "up is not failed"
   retries: 10
