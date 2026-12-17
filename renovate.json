@@ -15,6 +15,11 @@
     },
     "packageRules": [
         {
+            "matchDatasources": ["github-releases"],
+            "matchPackageNames": ["netbirdio/netbird"],
+            "extractVersion": "^v?(?<version>.*)$"
+        },
+        {
             "matchDatasources": [
                 "terraform-module",
                 "terraform-provider",

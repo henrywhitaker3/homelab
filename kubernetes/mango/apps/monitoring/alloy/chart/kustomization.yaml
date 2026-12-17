@@ -10,3 +10,10 @@ helmCharts:
 resources:
   - config
   - resources
+configurations:
+  - image-transformer.yaml
+images:
+  - name: netbird
+    newName: ghcr.io/netbirdio/netbird
+    # renovate: datasource=github-releases depName=netbirdio/netbird
+    newTag: 0.85.1

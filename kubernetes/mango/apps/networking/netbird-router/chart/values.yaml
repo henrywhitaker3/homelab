@@ -1,4 +1,9 @@
 ---
+image:
+  repository: ghcr.io/netbirdio/netbird
+  # renovate: datasource=github-releases depName=netbirdio/netbird
+  tag: 0.85.1
+
 services:
   - name: loki
     namespace: monitoring

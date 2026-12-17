@@ -1,0 +1,5 @@
+images:
+  - group: netbird.io
+    version: v1alpha1
+    kind: SidecarProfile
+    path: spec/containerOverride/image

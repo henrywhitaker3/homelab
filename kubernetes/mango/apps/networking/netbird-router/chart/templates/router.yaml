@@ -7,7 +7,7 @@ metadata:
 spec:
   dnsZoneRef:
     name: k8s.talos.internal
-  image: ghcr.io/netbirdio/netbird:0.85.1
+  image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
   workloadOverride:
     podTemplate:
       spec:

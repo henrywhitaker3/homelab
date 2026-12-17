@@ -18,6 +18,8 @@ metadata:
   name: alloy
 spec:
   injectionMode: Sidecar
+  containerOverride:
+    image: netbird
   setupKeyRef:
     name: alloy
   podSelector:
