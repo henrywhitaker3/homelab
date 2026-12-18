@@ -1,6 +1,6 @@
 dependencies:
 - name: netbird-operator
   repository: oci://ghcr.io/netbirdio/helm-charts
-  version: 0.9.0
-digest: sha256:3a9e21baba3fbedc98171ca8c102ae3c7d4f9a7d51a955e4ea15da5080469181
-generated: "2026-10-26T23:02:43.358895265Z"
+  version: 0.10.0
+digest: sha256:94532f50931c6b607ceba1e3c0240b29fbeee61857d374fcd2989131bcd8d087
+generated: "2026-12-18T08:07:49.689490261Z"
