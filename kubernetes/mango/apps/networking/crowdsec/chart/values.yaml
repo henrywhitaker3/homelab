@@ -184,7 +184,7 @@ ui:
     - name: CONFIG_INSTANCE_LAPI_TLS_CA_FILE
       value: /etc/crowdsec-ui/tls/ca.crt
     - name: CONFIG_INSTANCE_METRICS_URL
-      value: http://vmsingle-metrics.monitoring.svc.cluster.local:8429
+      value: http://crowdsec-service.crowdsec.svc.cluster.local:6060/metrics
     - name: CONFIG_UI_READ_ONLY
       value: "true"
     - name: CONFIG_UPDATES_ENABLED
@@ -243,13 +243,7 @@ ui:
         toPorts:
           - ports:
               - port: "8080"
-      - toEndpoints:
-          - matchLabels:
-              k8s:io.kubernetes.pod.namespace: monitoring
-              app.kubernetes.io/name: vmsingle
-        toPorts:
-          - ports:
-              - port: "8429"
+              - port: "6060"
       - toFQDNs:
           - matchName: pocket.plexmox.com
         toPorts:
