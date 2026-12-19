@@ -1,0 +1,9 @@
+{
+    "type": "object",
+    "properties": {
+        "ui": {
+            "$ref": "https://raw.githubusercontent.com/henrywhitaker3/generic-helm-chart/refs/heads/main/chart/values.schema.json"
+        }
+    },
+    "additionalProperties": true
+}

@@ -10,3 +10,7 @@ dependencies:
   - name: crowdsec
     repository: https://crowdsecurity.github.io/helm-charts
     version: 0.24.3
+  - name: generic
+    alias: ui
+    repository: oci://ghcr.io/henrywhitaker3
+    version: "v1.8.3"

@@ -17,6 +17,9 @@ middlewares:
       - name: docs
         http:
           - outline
+      - name: crowdsec
+        http:
+          - outline
       - name: default
         http:
           - unraid

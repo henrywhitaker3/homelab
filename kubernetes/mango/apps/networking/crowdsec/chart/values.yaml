@@ -1,4 +1,6 @@
 ---
+# yaml-language-server: $schema=local-values.schema.json
+
 crowdsec:
   container_runtime: containerd
   tls:
@@ -139,3 +141,117 @@ crowdsec:
               - "192.168.0.0/16"
               - "10.0.0.0/8"
               - "172.16.0.0/12"
+
+ui:
+  nameOverride: crowdsec-ui
+  replicaCount: 1
+  deploymentStrategy:
+    type: Recreate
+  image:
+    repository: ghcr.io/theduffman85/crowdsec-web-ui
+    tag: "2026.12.9"
+    pullPolicy: IfNotPresent
+  service:
+    port: 3000
+  probes:
+    type: httpGet
+    options:
+      path: /api/health
+      port: http
+  httpRoute:
+    enabled: true
+    hostnames: [crowdsec.plexmox.com]
+    parentRefs:
+      - group: gateway.networking.k8s.io
+        kind: Gateway
+        name: internal
+        namespace: gateways
+    rules:
+      - port: 3000
+        matches:
+          - path:
+              type: PathPrefix
+              value: /
+  env:
+    - name: CONFIG_INSTANCE_LAPI_URL
+      value: https://crowdsec-service.crowdsec.svc.cluster.local:8080
+    - name: CONFIG_INSTANCE_LAPI_AUTH_TYPE
+      value: mtls
+    - name: CONFIG_INSTANCE_LAPI_AUTH_CERT_FILE
+      value: /etc/crowdsec-ui/tls/tls.crt
+    - name: CONFIG_INSTANCE_LAPI_AUTH_KEY_FILE
+      value: /etc/crowdsec-ui/tls/tls.key
+    - name: CONFIG_INSTANCE_LAPI_TLS_CA_FILE
+      value: /etc/crowdsec-ui/tls/ca.crt
+    - name: CONFIG_INSTANCE_METRICS_URL
+      value: http://vmsingle-metrics.monitoring.svc.cluster.local:8429
+    - name: CONFIG_UI_READ_ONLY
+      value: "true"
+    - name: CONFIG_UPDATES_ENABLED
+      value: "false"
+    - name: CONFIG_AUTH_ENABLED
+      value: "true"
+    - name: CONFIG_AUTH_PASSWORD_LOGIN_ENABLED
+      value: "false"
+    - name: CONFIG_AUTH_OIDC_ISSUER_URL
+      value: https://pocket.plexmox.com
+    - name: CONFIG_AUTH_OIDC_CLIENT_ID
+      valueFrom:
+        secretKeyRef:
+          name: crowdsec-ui-secrets
+          key: oidc-client-id
+    - name: CONFIG_AUTH_OIDC_CLIENT_SECRET
+      valueFrom:
+        secretKeyRef:
+          name: crowdsec-ui-secrets
+          key: oidc-client-secret
+    - name: CONFIG_AUTH_OIDC_SCOPE
+      value: openid profile email groups
+    - name: CONFIG_AUTH_OIDC_ADMIN_GROUPS
+      value: "[admin]"
+    - name: CONFIG_AUTH_OIDC_AUTO_LOGIN
+      value: "true"
+  pvc:
+    enabled: true
+    size: 1Gi
+    storageClassName: longhorn
+    mountPath: /app/data
+  volumes:
+    - name: crowdsec-ui-tls
+      secret:
+        secretName: crowdsec-ui-tls
+  volumeMounts:
+    - name: crowdsec-ui-tls
+      mountPath: /etc/crowdsec-ui/tls
+      readOnly: true
+  netpol:
+    enabled: true
+    kind: cilium
+    ciliumIngress:
+      - fromEndpoints:
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: gateways
+              k8s:gateway.networking.k8s.io/gateway-name: internal
+        toPorts:
+          - ports:
+              - port: "3000"
+    ciliumEgress:
+      - toEndpoints:
+          - matchLabels:
+              k8s-app: crowdsec
+              type: lapi
+        toPorts:
+          - ports:
+              - port: "8080"
+      - toEndpoints:
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: monitoring
+              app.kubernetes.io/name: vmsingle
+        toPorts:
+          - ports:
+              - port: "8429"
+      - toFQDNs:
+          - matchName: pocket.plexmox.com
+        toPorts:
+          - ports:
+              - port: "443"

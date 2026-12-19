@@ -101,4 +101,12 @@ oidc_clients = {
     ]
     logo = "https://raw.githubusercontent.com/henrywhitaker3/Speedtest-Tracker/refs/heads/v2/frontend/app/assets/icons/apple-icon.png"
   }
+  "crowdsec" = {
+    name = "Crowdsec"
+    url  = "https://crowdsec.plexmox.com"
+    callback_urls = [
+      "https://crowdsec.plexmox.com/api/auth/oidc/callback"
+    ]
+    logo = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/crowdsec.webp"
+  }
 }

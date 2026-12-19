@@ -1,0 +1,17 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: crowdsec-ui
+spec:
+  commonName: crowdsec-ui
+  secretName: crowdsec-ui-tls
+  issuerRef:
+    name: crowdsec-ca-issuer
+    kind: Issuer
+  subject:
+    organizationalUnits:
+      - agent-ou
+  usages:
+    - digital signature
+    - key encipherment
+    - client auth

@@ -2,5 +2,8 @@ dependencies:
 - name: crowdsec
   repository: https://crowdsecurity.github.io/helm-charts
   version: 0.24.3
-digest: sha256:b379d118dfc1f2be94dd7feb113b5cbbaecf274856506e46efcc2014d7441403
-generated: "2026-12-12T01:21:13.669893Z"
+- name: generic
+  repository: oci://ghcr.io/henrywhitaker3
+  version: v1.8.3
+digest: sha256:be78192cf6c9867c64a50a43413b0f8cb4e4b2108945d5fd57049ecc26fe9d9c
+generated: "2026-12-19T01:24:22.675295Z"
