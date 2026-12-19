@@ -146,7 +146,7 @@ ui:
     type: Recreate
   image:
     repository: ghcr.io/theduffman85/crowdsec-web-ui
-    tag: "2026.12.10"
+    tag: "2026.12.11"
     pullPolicy: IfNotPresent
   service:
     port: 3000
