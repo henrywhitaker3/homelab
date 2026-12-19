@@ -1,6 +1,6 @@
 dependencies:
 - name: generic
   repository: oci://ghcr.io/henrywhitaker3
-  version: v1.8.2
-digest: sha256:cd8be1da985537f83d59157c1d794027e324c4bf3b46a0d5a49addf44448959b
-generated: "2026-10-22T11:03:27.518973237Z"
+  version: v1.8.3
+digest: sha256:be29fa8d2a9df404e92a4af55627b9dd39b3210187dcbc71ccd23dd01fbf96c9
+generated: "2026-12-19T02:04:02.079440612Z"
