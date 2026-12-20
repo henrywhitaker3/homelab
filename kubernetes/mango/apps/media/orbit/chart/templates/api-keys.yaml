@@ -1,0 +1,73 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/henrywhitaker3/crds/refs/heads/main/schemas/gateway.networking.k8s.io/experimental/httproute_v1.json
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: bookorbit-mobile
+spec:
+  hostnames:
+    - books.plexmox.com
+  rules:
+    - backendRefs:
+        - kind: Service
+          name: orbit
+          port: 3000
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+          headers:
+            - name: x-bookorbit-client
+              type: Exact
+              value: mobile
+      filters:
+        - type: RequestHeaderModifier
+          requestHeaderModifier:
+            remove:
+              - x-api-key
+              - x-bookorbit-client
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public
+      namespace: gateways
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/henrywhitaker3/crds/refs/heads/main/schemas/gateway.envoyproxy.io/securitypolicy_v1alpha1.json
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: bookorbit-mobile-auth
+  namespace: media
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: bookorbit-mobile
+  apiKeyAuth:
+    credentialRefs:
+      - group: ""
+        kind: Secret
+        name: bookorbit-mobile
+    extractFrom:
+      - headers:
+          - x-api-key
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: bookorbit-mobile
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: onepassword-connect
+  target:
+    creationPolicy: Owner
+    template:
+      engineVersion: v2
+      mergePolicy: Replace
+      data:
+        mobile: "{{ `{{ .password }}` }}"
+  dataFrom:
+    - extract:
+        key: bookorbit-mobile
