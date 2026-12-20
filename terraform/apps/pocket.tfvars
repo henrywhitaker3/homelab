@@ -23,7 +23,7 @@ oidc_clients = {
       "https://immich.plexmox.com/auth/login",
       "https://immich.plexmox.com/api/oauth/mobile-redirect",
       "https://immich.plexmox.com/user-settings",
-      # "app.immich:///oauth-callback",
+      "app.immich:///oauth-callback",
     ]
     logo = "https://cdn.jsdelivr.net/gh/selfhst/icons/webp/immich.webp"
   }
@@ -79,7 +79,8 @@ oidc_clients = {
     url            = "https://books.plexmox.com"
     allowed_groups = ["bookorbit", "admin"]
     callback_urls = [
-      "https://books.plexmox.com/oauth2-callback"
+      "https://books.plexmox.com/oauth2-callback",
+      "bookorbit://oauth2-callback"
     ]
     logo = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/bookorbit.png"
   }
