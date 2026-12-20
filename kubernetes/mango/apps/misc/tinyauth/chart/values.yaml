@@ -86,7 +86,7 @@ generic:
               value: /
         sessionPersistence:
           type: Cookie
-          cookieConfig:
+          cookie:
             lifetimeType: Session
 
   resources:
