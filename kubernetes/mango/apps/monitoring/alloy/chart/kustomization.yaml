@@ -16,4 +16,4 @@ images:
   - name: netbird
     newName: ghcr.io/netbirdio/netbird
     # renovate: datasource=github-releases depName=netbirdio/netbird
-    newTag: 0.85.1
+    newTag: 0.85.2
