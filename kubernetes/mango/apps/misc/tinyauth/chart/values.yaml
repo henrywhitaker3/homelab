@@ -50,6 +50,11 @@ generic:
         secretKeyRef:
           name: crunchy-pguser-tinyauth
           key: pgbouncer-uri
+    - name: TINYAUTH_AUTH_USERS
+      valueFrom:
+        secretKeyRef:
+          name: tinyauth-users
+          key: config
 
   pvc:
     enabled: false
