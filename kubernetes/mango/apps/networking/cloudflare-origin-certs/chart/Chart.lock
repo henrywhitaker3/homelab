@@ -1,6 +1,6 @@
 dependencies:
 - name: origin-ca-issuer
   repository: oci://ghcr.io/cloudflare/origin-ca-issuer-charts
-  version: 0.6.12
-digest: sha256:7bbb7eb3203e92d2c9b12db22a57cec54fa9b9e41012aebd432451b209a82ac8
-generated: "2026-12-04T14:04:31.116052962Z"
+  version: 0.6.13
+digest: sha256:7bf04bb4fb0103cc3634d63ed2d67600ab94a3d40d4ec209c47c118750490608
+generated: "2026-12-22T17:07:34.085085853Z"
