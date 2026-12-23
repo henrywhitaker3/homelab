@@ -1,7 +1,7 @@
 globals "talos" {
   name = "mango"
   # renovate: datasource=github-releases depName=siderolabs/talos
-  version = "v1.14.9"
+  version = "v1.15.0"
   # renovate: datasource=github-releases depName=kubernetes/kubernetes
   kubernetes_version = "v1.37.4"
 
