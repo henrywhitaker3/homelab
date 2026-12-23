@@ -103,6 +103,11 @@ netbird_resources = {
     groups  = ["All", "homelab"]
     address = "10.0.0.62/32"
   }
+  "crunchy" = {
+    network = "home"
+    groups  = ["All", "homelab"]
+    address = "10.0.0.36/32"
+  }
   # TODO: remove this when netbird allows macs to talk properly
   "mac-mini" = {
     network = "home"
@@ -279,6 +284,16 @@ netbird_policies = {
       ]
       sources      = ["All"]
       destinations = ["telemetry"]
+    }
+  }
+  "allow-devices-to-crunchy" = {
+    description = "Allow devices to connect to crunchy"
+    rule = {
+      action               = "accept"
+      protocol             = "tcp"
+      ports                = [5432]
+      sources              = ["devices"]
+      destination_resource = "crunchy"
     }
   }
 }

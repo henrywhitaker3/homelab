@@ -34,6 +34,15 @@ resource "adguard_config" "config" {
       enabled = var.filtering_enabled
     }
   }
+
+  lifecycle {
+    ignore_changes = [
+      tls,
+      last_updated,
+      dns.allowed_clients,
+      dns.disallowed_clients,
+    ]
+  }
 }
 
 resource "adguard_list_filter" "filters" {
