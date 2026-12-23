@@ -1,7 +1,7 @@
 ---
 # yaml-language-server: $schema=https://henrywhitaker3.github.io/generic-helm-chart/subchart.schema.json
 generic:
-  replicaCount: 0
+  replicaCount: 1
 
   image:
     repository: ghcr.io/bookorbit/bookorbit
@@ -100,21 +100,21 @@ generic:
       csi:
         driver: smb.csi.k8s.io
         volumeAttributes:
-          source: "//10.0.0.9/plex/Media/Booklore/books"
+          source: "//10.0.0.9/books/books"
           secretName: k3s-smb
           mountOptions: "serverino,cache=strict,uid=1000,gid=1000"
     - name: audiobooks
       csi:
         driver: smb.csi.k8s.io
         volumeAttributes:
-          source: "//10.0.0.9/plex/Media/Booklore/audiobooks"
+          source: "//10.0.0.9/books/audiobooks"
           secretName: k3s-smb
           mountOptions: "serverino,cache=strict,uid=1000,gid=1000"
     - name: bookdrop
       csi:
         driver: smb.csi.k8s.io
         volumeAttributes:
-          source: "//10.0.0.9/plex/Media/Booklore/bookdrop"
+          source: "//10.0.0.9/books/bookdrop"
           secretName: k3s-smb
           mountOptions: "serverino,cache=strict,uid=1000,gid=1000"
 
