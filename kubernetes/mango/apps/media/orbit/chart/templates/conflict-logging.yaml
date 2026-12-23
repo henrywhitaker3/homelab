@@ -1,0 +1,53 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyExtensionPolicy
+metadata:
+  name: bookorbit-api-conflict-logging
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: bookorbit-api
+  lua:
+    - type: Inline
+      inline: |
+        local max_body_bytes = 16384
+        local metadata_namespace = "bookorbit.conflict_logging"
+
+        local function capture_body(handle)
+          local parts = {}
+          local captured = 0
+          local total = 0
+          for chunk in handle:bodyChunks() do
+            local length = chunk:length()
+            total = total + length
+            local remaining = max_body_bytes - captured
+            if remaining > 0 then
+              local count = math.min(length, remaining)
+              table.insert(parts, chunk:getBytes(0, count))
+              captured = captured + count
+            end
+          end
+          return table.concat(parts), total
+        end
+
+        function envoy_on_request(handle)
+          local headers = handle:headers()
+          local metadata = handle:streamInfo():dynamicMetadata()
+          metadata:set(metadata_namespace, "method", headers:get(":method") or "")
+          metadata:set(metadata_namespace, "path", headers:get(":path") or "")
+          local body, total = capture_body(handle)
+          metadata:set(metadata_namespace, "body", body)
+          metadata:set(metadata_namespace, "body_bytes", total)
+        end
+
+        function envoy_on_response(handle)
+          if handle:headers():get(":status") ~= "409" then
+            return
+          end
+          local request = handle:streamInfo():dynamicMetadata():get(metadata_namespace) or {}
+          local body, total = capture_body(handle)
+          handle:logInfo(string.format(
+            "bookorbit_api_conflict method=%q path=%q request_body=%q request_body_bytes=%d response_body=%q response_body_bytes=%d",
+            request.method or "", request.path or "", request.body or "", request.body_bytes or 0, body, total
+          ))
+        end
