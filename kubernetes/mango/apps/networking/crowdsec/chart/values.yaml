@@ -51,11 +51,10 @@ crowdsec:
     configs:
       plex-appsec-exemption.yaml: |
         name: custom/plex-appsec-exemption
-        inband:
-          pre_eval:
-            - filter: req.Host in ["plex.plexmox.com", "plex.plexmox.com:443"] && ((req.Method == "GET" && (req.URL.Path startsWith "/video/:/transcode" || req.URL.Path startsWith "/subtitles/:/transcode" || req.URL.Path startsWith "/photo/:/transcode" || req.URL.Path startsWith "/:/timeline" || req.URL.Path startsWith "/library/metadata" || req.URL.Path == "/status/sessions" || req.URL.Path startsWith "/playQueues" || req.URL.Path startsWith "/music/:/transcode/universal/session")) || (req.Method == "POST" && req.URL.Path == "/log" && req.URL.RawQuery contains "X-Plex-Product=Plex%20Cast&X-Plex-Version="))
-              apply:
-                - SkipProcessing("Plex endpoint")
+        pre_eval:
+          - filter: req.Host in ["plex.plexmox.com", "plex.plexmox.com:443"] && ((req.Method == "GET" && (req.URL.Path startsWith "/video/:/transcode" || req.URL.Path startsWith "/subtitles/:/transcode" || req.URL.Path startsWith "/photo/:/transcode" || req.URL.Path startsWith "/:/timeline" || req.URL.Path startsWith "/library/metadata" || req.URL.Path == "/status/sessions" || req.URL.Path startsWith "/playQueues" || req.URL.Path startsWith "/music/:/transcode/universal/session")) || (req.Method == "POST" && req.URL.Path == "/log" && req.URL.RawQuery contains "X-Plex-Product=Plex%20Cast&X-Plex-Version="))
+            apply:
+              - SkipProcessing("Plex endpoint")
       seaweed-exemption.yaml: |
         name: custom/seaweed-exemption
         on_match:
