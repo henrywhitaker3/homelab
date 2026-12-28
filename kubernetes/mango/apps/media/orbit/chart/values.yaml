@@ -191,6 +191,7 @@ generic:
           - matchName: tse1.mm.bing.net
           - matchName: images-na.ssl-images-amazon.com
           - matchName: api.deepseek.com
+          - matchName: api.audible.com
         toPorts:
           - ports:
               - port: "443"
