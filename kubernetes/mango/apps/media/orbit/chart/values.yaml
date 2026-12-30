@@ -104,7 +104,7 @@ generic:
         volumeAttributes:
           source: "//10.0.0.9/books/books"
           secretName: k3s-smb
-          mountOpthons: "serverino,cache=strict,uid=1000,gid=1000"
+          mountOptions: "serverino,cache=strict,uid=1000,gid=1000"
     - name: audiobooks
       csi:
         driver: smb.csi.k8s.io
