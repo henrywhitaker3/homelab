@@ -3,7 +3,7 @@ globals "talos" {
   # renovate: datasource=github-releases depName=siderolabs/talos
   version = "v1.14.9"
   # renovate: datasource=github-releases depName=kubernetes/kubernetes
-  kubernetes_version = "v1.38.0"
+  kubernetes_version = "v1.37.4"
 
   control_plane_ip = "10.0.0.8"
   network_prefix   = 24
