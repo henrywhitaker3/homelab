@@ -5,7 +5,7 @@ namespace: mariadb
 resources:
   - namespace.yaml
   - secret.yaml
-  - database.yaml
+  # - database.yaml
   - backup.yaml
   - users.yaml
   - rules.yaml
