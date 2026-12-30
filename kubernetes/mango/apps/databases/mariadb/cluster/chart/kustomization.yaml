@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: mariadb
 
 resources:
+  - namespace.yaml
   - secret.yaml
   - database.yaml
   - backup.yaml
