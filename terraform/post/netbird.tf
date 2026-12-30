@@ -343,7 +343,14 @@ resource "netbird_dns_zone" "this" {
   ]
 }
 
-moved {
-  from = netbird_dns_zone.this["talos"]
-  to   = netbird_dns_zone.this["k8s.talos.internal"]
+resource "netbird_dns_record" "lab" {
+  for_each = {
+    for val in local.vm_info : val.name => val
+  }
+
+  zone_id = netbird_dns_zone.this["lab"].id
+  name    = "${each.value.name}.lab"
+  type    = "A"
+  content = each.value.ip
+  ttl     = 300
 }

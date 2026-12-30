@@ -38,7 +38,6 @@ resource "adguard_config" "config" {
   lifecycle {
     ignore_changes = [
       tls,
-      last_updated,
       dns.allowed_clients,
       dns.disallowed_clients,
     ]

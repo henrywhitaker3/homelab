@@ -1200,7 +1200,7 @@ resource "talos_cluster" "this" {
   node               = "10.0.0.30"
 }
 locals {
-  bootstrap_hash = "d2da530b10be14d2a093e58b807306c1c41dea1e20382d469abd1a6daf308252"
+  bootstrap_hash = "8e27498b5ae848776add5ccc5ae3808d25c784dd56a3671c12a3d22a6fa9d2fc"
   helmfile_hash  = "3d840f0854c86995ee65ec714edf071ef451cb348f9d89cc8dc992ab036eb352"
 }
 resource "terraform_data" "sleep" {

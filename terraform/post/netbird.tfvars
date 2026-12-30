@@ -55,6 +55,11 @@ netbird_dns_zones = {
     domain = "k8s.talos.internal"
     groups = ["jump", "devices"]
   }
+  "lab" = {
+    domain               = "lab"
+    groups               = ["devices"]
+    enable_search_domain = false
+  }
 }
 
 netbird_resources = {
