@@ -573,6 +573,7 @@ generate_hcl "generated_talos.tf" {
       bootstrap_hash = tm_sha256(tm_jsonencode({
         for file in tm_fileset("../../kubernetes/${let.name}/bootstrap", "**") :
         file => tm_filesha256("../../kubernetes/${let.name}/bootstrap/${file}")
+        if !tm_startswith(file, "argo/charts/")
       }))
     }
 
