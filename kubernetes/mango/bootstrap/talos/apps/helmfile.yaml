@@ -20,7 +20,7 @@ releases:
   - name: kubelet-csr-approver
     namespace: kube-system
     chart: postfinance/kubelet-csr-approver
-    version: 1.2.16
+    version: 1.3.0
     values: ["../../../apps/system/kubelet-csr-approver/chart/values.yaml"]
     needs:
       - kube-system/cilium
