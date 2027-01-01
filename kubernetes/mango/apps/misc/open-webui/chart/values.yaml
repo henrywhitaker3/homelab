@@ -59,12 +59,10 @@ generic:
           - ports:
               - port: "11434"
     ciliumIngress:
-      - from:
-          - namespaceSelector:
-              matchLabels:
-                kubernetes.io/metadata.name: gateways
-            podSelector:
-              matchLabels:
-                gateway.networking.k8s.io/gateway-name: internal
-        ports:
-          - port: 8080
+      - fromEndpoints:
+          - matchLabels:
+              k8s:io.kubernetes.pod.namespace: gateways
+              k8s:gateway.networking.k8s.io/gateway-name: internal
+        toPorts:
+          - ports:
+              - port: "8080"
